@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VALORANT Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="runtime-config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <p class="eyebrow">VALORANT</p>
+        <h1>Player Dashboard</h1>
+      </div>
+      <nav class="view-tabs" aria-label="Dashboard views">
+        <button class="tab-button is-active" type="button" data-view="live">Live</button>
+        <button class="tab-button" type="button" data-view="myState">My State</button>
+        <button class="tab-button" type="button" data-view="saved">Saved</button>
+        <button class="tab-button" type="button" data-view="settings">Settings</button>
+      </nav>
+      <div class="status-cluster" aria-live="polite">
+        <span id="connectionStatus" class="status-pill status-waiting">Connecting</span>
+        <span id="stateStatus" class="status-pill">Waiting</span>
+      </div>
+    </header>
+
+    <section class="match-strip" aria-label="Match summary">
+      <div>
+        <span class="label">Mode</span>
+        <strong id="modeValue">-</strong>
+      </div>
+      <div>
+        <span class="label">Map</span>
+        <strong id="mapValue">-</strong>
+      </div>
+      <div>
+        <span class="label">Players</span>
+        <strong id="playerCountValue">0</strong>
+      </div>
+      <div>
+        <span class="label">Updated</span>
+        <strong id="updatedValue">-</strong>
+      </div>
+    </section>
+
+    <section id="liveView" class="view is-active" aria-label="Live match">
+      <div id="playersView" class="teams-layout" aria-label="Players"></div>
+      <div id="emptyState" class="empty-state">
+        <h2>Waiting for live player data</h2>
+        <p>Keep VALORANT and the Python app open.</p>
+      </div>
+    </section>
+
+    <section id="myStateView" class="view" aria-label="My state">
+      <div id="myStatePanel" class="state-layout"></div>
+    </section>
+
+    <section id="savedView" class="view" aria-label="Saved players">
+      <div class="section-toolbar">
+        <div>
+          <span class="label">Local list</span>
+          <h2>Saved Players</h2>
+        </div>
+        <button id="clearSavedButton" class="quiet-button" type="button">Clear</button>
+      </div>
+      <div id="savedPlayersView" class="saved-grid"></div>
+      <div id="savedEmptyState" class="empty-state">
+        <h2>No saved players yet</h2>
+        <p>Use the save button on a live player card.</p>
+      </div>
+    </section>
+
+    <section id="settingsView" class="view" aria-label="Settings">
+      <div class="section-toolbar">
+        <div>
+          <span class="label">Local preferences</span>
+          <h2>Settings</h2>
+        </div>
+        <button id="resetSettingsButton" class="quiet-button" type="button">Reset</button>
+      </div>
+      <div id="settingsList" class="settings-grid"></div>
+      <div class="source-panel">
+        <span class="label">Connection</span>
+        <strong id="sourceValue">Local WebSocket</strong>
+        <p id="sourceDescription">The dashboard listens to the Python app running on this machine.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

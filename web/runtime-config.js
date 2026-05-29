@@ -1,0 +1,1 @@
+window.OPD1_DASHBOARD_CONFIG = window.OPD1_DASHBOARD_CONFIG || {};
